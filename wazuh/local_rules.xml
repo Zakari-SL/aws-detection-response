@@ -1,0 +1,10 @@
+<group name="amazon,aws,lab,">
+
+  <rule id="100101" level="12">
+    <if_sid>80200</if_sid>
+    <field name="aws.eventName">^StopLogging$</field>
+    <description>Journaux coupes par $(aws.userIdentity.arn)</description>
+    <mitre><id>T1685.002</id></mitre>
+  </rule>
+
+</group>

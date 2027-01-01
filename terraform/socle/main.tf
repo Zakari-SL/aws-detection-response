@@ -18,6 +18,7 @@ locals {
 
 # Le coffre qui reçoit les journaux
 resource "aws_s3_bucket" "logs" {
+  #checkov:skip=CKV_AWS_144:Lab temporaire, une copie dans une autre region est inutile
   bucket        = "lab-cloudtrail-${local.compte}"
   force_destroy = true
 }

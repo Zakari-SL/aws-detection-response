@@ -41,6 +41,7 @@ resource "aws_security_group" "serveur" {
   description = "Aucune entree, sortie HTTPS seulement"
   vpc_id      = aws_vpc.lab.id
   egress {
+    description = "HTTPS vers Internet"
     from_port   = 443
     to_port     = 443
     protocol    = "tcp"
@@ -75,6 +76,7 @@ data "aws_ssm_parameter" "al2023" {
 }
 
 resource "aws_instance" "serveur" {
+  #checkov:skip=CKV_AWS_88:IP publique necessaire pour joindre Session Manager sans NAT payant, aucun port ouvert
   ami                         = data.aws_ssm_parameter.al2023.value
   instance_type               = "t3.micro"
   subnet_id                   = aws_subnet.public.id
@@ -88,4 +90,9 @@ resource "aws_instance" "serveur" {
     encrypted = true
   }
   tags = { Name = "lab-serveur" }
+}
+
+# Ferme le groupe par defaut du VPC
+resource "aws_default_security_group" "lab" {
+  vpc_id = aws_vpc.lab.id
 }
